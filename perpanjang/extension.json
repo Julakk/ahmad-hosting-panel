@@ -1,0 +1,12 @@
+{
+    "id": "ahmad-perpanjang",
+    "name": "Ahmad Perpanjang",
+    "version": "1.0.0",
+    "description": "Sisa masa aktif server dan tombol Perpanjang ke Discord.",
+    "author": "Ahmad Store",
+    "icon": "calendar-clock",
+    "requires": { "panel": "^2.0.0-dev" },
+    "provider": "AhmadHosting\\Perpanjang\\Provider",
+    "autoload": { "AhmadHosting\\Perpanjang\\": "src/" },
+    "ui": { "entry": "dist/client.js", "mode": "native" }
+}

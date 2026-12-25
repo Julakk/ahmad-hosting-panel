@@ -1,1 +1,17 @@
-# ahmad-hosting-panel
+# Ahmad Hosting untuk Pterodactyl 2.0
+
+| Folder | Isi |
+|---|---|
+| `theme/` | Tema gelap ungu-biru khas Ahmad Hosting |
+| `perpanjang/` | Extension sisa masa aktif + tombol Perpanjang ke Discord |
+
+## Membuat file install
+
+    sh build.sh
+
+Hasilnya ada di `dist-release/`. Pasang lewat **Admin > Extensions > Install**.
+
+## Sisa masa aktif
+
+Tanggal dibaca dari deskripsi server, contoh: `EXPIRED 28 DESEMBER 2026`.
+Link Discord diisi di **Settings** extension Ahmad Perpanjang.

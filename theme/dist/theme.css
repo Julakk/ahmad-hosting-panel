@@ -1,0 +1,100 @@
+:root {
+  --radius: .85rem;
+  --theme-color: #070812;
+  --ah-g: linear-gradient(135deg, var(--ah-ungu, #7c3aed), var(--ah-biru, #3b82f6));
+}
+.dark {
+  --color-scheme: dark;
+  --background: #070812;
+  --foreground: #e9e5ff;
+  --card: #100f22;
+  --card-foreground: #e9e5ff;
+  --popover: #17152e;
+  --popover-foreground: #f5f3ff;
+  --primary: var(--ah-ungu, #7c3aed);
+  --primary-foreground: #fff;
+  --secondary: #1d1a38;
+  --secondary-foreground: #e9e5ff;
+  --muted: #17152e;
+  --muted-foreground: #a59fc7;
+  --accent: #8b5cf6;
+  --accent-foreground: #fff;
+  --border: #2a2650;
+  --input: #2a2650;
+  --input-border: #3a3470;
+  --ring: #818cf8;
+  --chart-1: #a855f7;
+  --chart-3: var(--ah-biru, #3b82f6);
+  --sidebar: #0b0b1a;
+  --sidebar-accent: #221d47;
+  --terminal-background: #05050d;
+}
+body {
+  background-image:
+    radial-gradient(900px 520px at 12% -8%, color-mix(in oklab, var(--ah-ungu, #7c3aed) 26%, transparent), transparent 62%),
+    radial-gradient(800px 480px at 92% -4%, color-mix(in oklab, var(--ah-biru, #3b82f6) 20%, transparent), transparent 62%);
+  background-attachment: fixed;
+}
+[data-ui='card'][data-part='root'],
+[data-ui='chart-card'][data-part='root'],
+[data-ui='stat'][data-part='root'][data-variant='tile'],
+[data-ui='list-row'][data-part='root'] {
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background-image: linear-gradient(145deg, rgb(124 58 237 / .09), rgb(59 130 246 / .05));
+}
+[data-ui='list-row'][data-part='root'][data-interactive]:hover { border-color: #6366f1; }
+[data-ui='stat'][data-part='value'] { font-variant-numeric: tabular-nums; }
+[data-ui='button'][data-part='root'] { border-radius: .7rem; }
+[data-ui='button'][data-color='primary']:not([data-secondary]) {
+  background-image: var(--ah-g);
+  border-color: transparent;
+}
+[data-ui='dialog'][data-part='backdrop'] { backdrop-filter: blur(5px); }
+img[alt='AHMAD HOSTING' i] {
+  border-radius: 999px;
+  box-shadow: 0 0 0 2px var(--ah-ungu, #7c3aed), 0 0 18px var(--ah-ungu, #7c3aed);
+}
+[data-ui='page-footer'][data-part='root']::after {
+  content: 'Powered by Ahmad Store';
+  display: block;
+  text-align: center;
+  font-size: .7rem;
+  letter-spacing: .15em;
+  color: #a78bfa;
+}
+
+/* 1.1: ciri khas */
+#logo a { display: flex; align-items: center; gap: .65rem; }
+#logo a img { height: 2.5rem; width: 2.5rem; object-fit: cover; flex: none; }
+#logo a::after {
+  content: 'AHMAD HOSTING';
+  font-size: .95rem;
+  font-weight: 800;
+  letter-spacing: .16em;
+  white-space: nowrap;
+  background: linear-gradient(90deg, #fff, #c4b5fd 55%, #93c5fd);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+#logo a:not(:has(img)) { font-size: 0; }
+div:has(> div > #logo) { position: relative; }
+div:has(> div > #logo)::after {
+  content: '';
+  position: absolute;
+  inset: auto 0 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--ah-ungu, #7c3aed), var(--ah-biru, #3b82f6), transparent);
+}
+[data-ui='list-row'][data-part='icon'] {
+  background: var(--ah-g);
+  color: #fff;
+  border-radius: .8rem;
+  box-shadow: 0 0 14px rgb(124 58 237 / .45);
+}
+[data-ui='list-row'][data-part='title'] { font-weight: 600; }
+[data-ui='list-row'][data-part='description'] { color: #c4b5fd; }
+
+/* 1.2: Address satu baris penuh */
+.grid.grid-cols-6 > [data-ui='stat'][data-part='root']:first-child { grid-column: 1 / -1; }

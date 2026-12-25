@@ -1,0 +1,21 @@
+{
+  "id": "ahmad-hosting",
+  "type": "theme",
+  "name": "Ahmad Hosting",
+  "version": "1.2.0",
+  "description": "Tema gelap ungu-biru khas Ahmad Hosting.",
+  "author": "Ahmad Store",
+  "icon": "server",
+  "requires": { "panel": "^2.0.0-dev" },
+  "theme": {
+    "extends": "classic",
+    "stylesheet": "dist/theme.css",
+    "schemes": ["dark"],
+    "settings": {
+      "logo": { "type": "image", "label": "Logo Ahmad Hosting", "token": "--brand-logo" },
+      "menu": { "type": "select", "label": "Posisi menu", "options": { "side": "Samping", "top": "Atas" }, "default": "side", "attribute": "data-sub-navigation" },
+      "ungu": { "type": "color", "label": "Warna utama", "default": "#7c3aed", "token": "--ah-ungu" },
+      "biru": { "type": "color", "label": "Warna kedua", "default": "#3b82f6", "token": "--ah-biru" }
+    }
+  }
+}
