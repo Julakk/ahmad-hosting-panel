@@ -4,6 +4,12 @@ import { ServerContentBlock, useCurrentServerUuid } from '@pterodactyl/sdk';
 import { http } from '@pterodactyl/sdk/api';
 
 const CSS = `
+.ahp-lencana{display:inline-block;margin-left:10px;padding:2px 9px;border-radius:99px;background:rgba(99,102,241,.22);color:#c7d2fe;font-size:11px;font-weight:600;white-space:nowrap}
+/* dua lencana di kartu server: turun ke baris sendiri supaya nama server tidak terjepit */
+[data-ui=list-row] div:has(>.ahp-lencana){flex-wrap:wrap}
+[data-ui=list-row] div:has(>.ahp-lencana)>div:has(>[data-part=title]){flex:1 1 calc(100% - 5rem);min-width:0}
+[data-ui=list-row] div:has(>.ahp-lencana)>span{margin:6px 8px 0 0}
+[data-ui=list-row] div:has(>.ahp-lencana)>div:has(>[data-part=title])+span{margin-left:5rem}
 .ahp-kartu{border:1px solid var(--border,#2a2a40);background:var(--card,#100f22);border-radius:12px;padding:14px 16px;margin-bottom:12px}
 .ahp-baris{display:flex;justify-content:space-between;align-items:center;gap:12px}
 .ahp-nama{font-weight:700;overflow-wrap:anywhere}
@@ -23,15 +29,27 @@ function Pesan(teks) {
     return h('div', { className: 'ahp-kartu' }, teks);
 }
 
-function HalamanPlayers() {
-    const uuid = useCurrentServerUuid();
-    const [cari, setCari] = useState('');
-    const { data, isPending, isError } = useQuery({
+function useQuerySamp(uuid, jeda) {
+    return useQuery({
         queryKey: ['ahmad-players', uuid],
         queryFn: async () => (await http.get(`/api/client/servers/${uuid}/extensions/ahmad-players`)).data,
         enabled: Boolean(uuid),
-        refetchInterval: 15000,
+        refetchInterval: jeda,
     });
+}
+
+/* Jumlah pemain di kartu daftar server. Server mati atau bukan SA-MP: tidak tampil apa-apa. */
+function JumlahPemain({ data: server }) {
+    const { data } = useQuerySamp(server?.attributes?.uuid, 30000);
+    if (!data?.online) return null;
+
+    return h('span', { className: 'ahp-lencana' }, `${data.players}/${data.max} pemain`);
+}
+
+function HalamanPlayers() {
+    const uuid = useCurrentServerUuid();
+    const [cari, setCari] = useState('');
+    const { data, isPending, isError } = useQuerySamp(uuid, 15000);
 
     let isi;
     if (isError) isi = Pesan('Gagal memuat data pemain. Akan dicoba lagi otomatis.');
@@ -67,7 +85,7 @@ function HalamanPlayers() {
 }
 
 export default {
-    setup({ screens }) {
+    setup({ screens, slots }) {
         if (!document.getElementById('ahp-css')) {
             const gaya = document.createElement('style');
             gaya.id = 'ahp-css';
@@ -75,6 +93,7 @@ export default {
             document.head.append(gaya);
         }
 
+        slots.register('dashboard.serverRow.name.after', JumlahPemain);
         screens.register('players', () => Promise.resolve({ default: HalamanPlayers }));
     },
 };

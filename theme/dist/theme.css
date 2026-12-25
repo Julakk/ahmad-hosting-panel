@@ -98,3 +98,64 @@ div:has(> div > #logo)::after {
 
 /* 1.2: Address satu baris penuh */
 .grid.grid-cols-6 > [data-ui='stat'][data-part='root']:first-child { grid-column: 1 / -1; }
+
+/* 1.3: halaman login (hanya tata letak "judul + form" milik halaman masuk) */
+body:has(main > div > h2 + form)::before {
+  content: '';
+  position: fixed;
+  inset: -20%;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(34% 26% at 25% 30%, color-mix(in oklab, var(--ah-ungu, #7c3aed) 45%, transparent), transparent 70%),
+    radial-gradient(34% 26% at 75% 68%, color-mix(in oklab, var(--ah-biru, #3b82f6) 36%, transparent), transparent 70%);
+  animation: ah-gerak 14s ease-in-out infinite alternate;
+}
+@keyframes ah-gerak { to { transform: translate3d(5%, -6%, 0) scale(1.1); } }
+main > div:has(> h2 + form)::before {
+  content: 'AHMAD HOSTING';
+  display: block;
+  text-align: center;
+  font-size: 1.7rem;
+  font-weight: 800;
+  letter-spacing: .14em;
+  background: linear-gradient(90deg, #fff, #c4b5fd 50%, #93c5fd);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+main > div:has(> h2 + form) > h2 {
+  font-size: .8rem;
+  font-weight: 500;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: var(--muted-foreground);
+  padding-top: .35rem;
+}
+main > div > h2 + form > div {
+  border: 1px solid rgb(167 139 250 / .3);
+  border-radius: 1.25rem;
+  background: rgb(16 15 34 / .72);
+  -webkit-backdrop-filter: blur(16px);
+  backdrop-filter: blur(16px);
+  box-shadow: 0 20px 60px rgb(0 0 0 / .45), 0 0 40px rgb(124 58 237 / .18);
+}
+main > div > h2 + form [data-ui='input'][data-part='root']:focus { border-color: var(--ah-ungu, #7c3aed); box-shadow: 0 0 0 3px rgb(124 58 237 / .3); }
+main > div > h2 + form [data-ui='button'][data-color='primary'] { width: 100%; font-weight: 700; box-shadow: 0 8px 24px rgb(124 58 237 / .4); }
+main > div:has(> h2 + form) > p::after {
+  content: 'Powered by Ahmad Store';
+  display: block;
+  margin-top: .25rem;
+  letter-spacing: .15em;
+  color: #a78bfa;
+}
+
+/* 1.3: kartu daftar server */
+[data-ui='list-row'][data-part='root'][data-interactive] { transition: transform .15s, border-color .15s; }
+[data-ui='list-row'][data-part='root'][data-interactive]:active { transform: scale(.98); }
+[data-ui='list-row'][data-part='status'] { width: .3rem; }
+
+@media (prefers-reduced-motion: reduce) {
+  body:has(main > div > h2 + form)::before { animation: none; }
+  [data-ui='list-row'][data-part='root'][data-interactive] { transition: none; }
+}
