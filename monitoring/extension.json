@@ -1,0 +1,16 @@
+{
+    "id": "ahmad-monitoring",
+    "name": "Ahmad Monitoring",
+    "version": "1.0.0",
+    "description": "Halaman pemakaian server: CPU, RAM, disk, dan jaringan secara langsung.",
+    "author": "Ahmad Store",
+    "icon": "activity",
+    "requires": { "panel": "^2.0.0-dev" },
+    "ui": {
+        "entry": "dist/client.js",
+        "mode": "native",
+        "screens": [
+            { "id": "monitoring", "area": "server", "path": "monitoring", "permission": ["websocket.connect"], "nav": { "label": "Monitoring", "icon": "activity", "order": 0 } }
+        ]
+    }
+}

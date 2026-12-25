@@ -5,6 +5,7 @@
 | `theme/` | Tema gelap ungu-biru khas Ahmad Hosting |
 | `perpanjang/` | Extension sisa masa aktif + tombol Perpanjang ke Discord |
 | `players/` | Halaman daftar pemain SA-MP |
+| `monitoring/` | Halaman pemakaian CPU, RAM, disk, jaringan |
 
 ## Membuat file install
 

@@ -159,3 +159,15 @@ main > div:has(> h2 + form) > p::after {
   body:has(main > div > h2 + form)::before { animation: none; }
   [data-ui='list-row'][data-part='root'][data-interactive] { transition: none; }
 }
+
+/* 1.4: tombol Start / Restart / Stop */
+div:has(> button[data-color='primary'] + button[data-color='grey'] + button[data-color='red']) > button {
+  flex: 1;
+  min-height: 2.9rem;
+  font-weight: 800;
+  letter-spacing: .08em;
+  border-color: transparent;
+}
+div:has(> button[data-color='primary'] + button[data-color='grey'] + button[data-color='red']) > button:active:not(:disabled) { transform: scale(.96); }
+div:has(> button[data-color='grey'] + button[data-color='red']) > button[data-color='primary']:not([data-secondary]) { background: linear-gradient(135deg, #059669, #10b981); color: #fff; }
+div:has(> button[data-color='primary'] + button[data-color='grey'] + button[data-color='red']) > button[data-color='grey'] { background: linear-gradient(135deg, #d97706, #f59e0b); color: #fff; }
