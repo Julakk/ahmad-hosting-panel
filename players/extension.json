@@ -1,0 +1,18 @@
+{
+    "id": "ahmad-players",
+    "name": "Ahmad Players",
+    "version": "1.0.0",
+    "description": "Daftar pemain SA-MP langsung di panel.",
+    "author": "Ahmad Store",
+    "icon": "users",
+    "requires": { "panel": "^2.0.0-dev" },
+    "provider": "AhmadHosting\\Players\\Provider",
+    "autoload": { "AhmadHosting\\Players\\": "src/" },
+    "ui": {
+        "entry": "dist/client.js",
+        "mode": "native",
+        "screens": [
+            { "id": "players", "area": "server", "path": "players", "nav": { "label": "Players", "icon": "users", "order": 1 } }
+        ]
+    }
+}
