@@ -1,0 +1,18 @@
+{
+    "id": "ahmad-trash",
+    "name": "Ahmad Trash",
+    "version": "1.0.0",
+    "description": "File yang dihapus disimpan 7 hari dan bisa dipulihkan.",
+    "author": "Ahmad Store",
+    "icon": "trash-2",
+    "requires": { "panel": "^2.0.0-dev" },
+    "provider": "AhmadHosting\\Trash\\Provider",
+    "autoload": { "AhmadHosting\\Trash\\": "src/" },
+    "ui": {
+        "entry": "dist/client.js",
+        "mode": "native",
+        "screens": [
+            { "id": "trash", "area": "server", "path": "trash", "permission": ["file.read"], "nav": { "label": "Trash", "icon": "trash-2", "order": 3 } }
+        ]
+    }
+}

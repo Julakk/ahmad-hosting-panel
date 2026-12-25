@@ -6,6 +6,7 @@
 | `perpanjang/` | Extension sisa masa aktif + tombol Perpanjang ke Discord |
 | `players/` | Halaman daftar pemain SA-MP |
 | `monitoring/` | Halaman pemakaian CPU, RAM, disk, jaringan |
+| `trash/` | File terhapus disimpan 7 hari dan bisa dipulihkan |
 
 ## Membuat file install
 
