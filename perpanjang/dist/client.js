@@ -126,9 +126,8 @@ export default {
 
         slots.register('server.console.power.after', Sftp);
 
-        // Alamat dari pengaturan; di panel Ahmad Hosting sendiri sudah ada di /phpmyadmin/.
-        const pma = /^https:\/\//i.test(config.phpmyadmin_url || '') ? config.phpmyadmin_url
-            : location.hostname === 'panel.ahmadhosting.my.id' ? '/phpmyadmin/' : '';
+        // Tombol phpMyAdmin hanya muncul kalau alamatnya diisi di pengaturan.
+        const pma = /^https:\/\//i.test(config.phpmyadmin_url || '') ? config.phpmyadmin_url : '';
         if (pma) {
             slots.register('server.databases.before', () => h('div', { style: { textAlign: 'right', padding: '12px 16px 0' } },
                 h('a', { className: 'ahx-tombol', href: pma, target: '_blank', rel: 'noopener noreferrer' }, h(Ikon, { nama: 'data' }), 'Buka phpMyAdmin')));
