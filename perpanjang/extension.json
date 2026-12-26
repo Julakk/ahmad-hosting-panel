@@ -1,12 +1,19 @@
 {
     "id": "ahmad-perpanjang",
-    "name": "Ahmad Perpanjang",
-    "version": "1.0.0",
-    "description": "Sisa masa aktif server dan tombol Perpanjang ke Discord.",
+    "name": "Ahmad Perpanjang dan Menu",
+    "version": "1.1.0",
+    "description": "Sisa masa aktif, tombol Perpanjang, menu Discord, tombol SFTP, phpMyAdmin, dan pilihan bahasa.",
     "author": "Ahmad Store",
     "icon": "calendar-clock",
-    "requires": { "panel": "^2.0.0-dev" },
+    "requires": {
+        "panel": "^2.0.0-dev"
+    },
     "provider": "AhmadHosting\\Perpanjang\\Provider",
-    "autoload": { "AhmadHosting\\Perpanjang\\": "src/" },
-    "ui": { "entry": "dist/client.js", "mode": "native" }
+    "autoload": {
+        "AhmadHosting\\Perpanjang\\": "src/"
+    },
+    "ui": {
+        "entry": "dist/client.js",
+        "mode": "native"
+    }
 }

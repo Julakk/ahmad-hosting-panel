@@ -1,4 +1,6 @@
 import { createElement as h } from 'react';
+import { Can, useCurrentUser } from '@pterodactyl/sdk';
+import { pasangBahasa, PilihanBahasa } from './bahasa.js';
 
 const BULAN = ['januari', 'februari', 'maret', 'april', 'mei', 'juni', 'juli', 'agustus', 'september', 'oktober', 'november', 'desember'];
 const POLA = /expired\s*:?\s+(\d{1,2})\s+([a-z]+)\s+(\d{4})/i;
@@ -35,7 +37,23 @@ function tautanDiscord(config) {
     return /^https:\/\//i.test(url) ? url : '';
 }
 
+/** sftp://user.idserver@host:port, dibuka oleh aplikasi SFTP di HP/PC. */
+export function alamatSftp(username, server) {
+    const { identifier, sftp_details: sftp } = server?.attributes ?? {};
+    if (!username || !identifier || !sftp?.ip) return '';
+    const host = sftp.ip.includes(':') ? `[${sftp.ip}]` : sftp.ip;
+
+    return `sftp://${encodeURIComponent(username)}.${identifier}@${host}:${sftp.port}`;
+}
+
 const CSS = `
+.ahx-menu{display:inline-flex;align-items:center;gap:6px;padding:8px 14px;font-weight:600;font-size:14px;white-space:nowrap;color:inherit;opacity:.85}
+.ahx-bawah{display:flex;flex-direction:column;width:100%;align-items:flex-start}
+.ahx-kanan{align-items:flex-end;margin-bottom:8px}
+.ahx-tengah{align-items:center;margin-top:12px}
+.ahx-menu:hover{opacity:1;color:inherit}
+.ahx-sftp{display:block;text-align:center;margin-top:8px;padding:10px;border-radius:9px;border:1px solid var(--border,#2a2a40);background:var(--card,#100f22);color:inherit;font-weight:700;letter-spacing:.08em;font-size:14px}
+
 .ahx-kartu{border:1px solid var(--border,#2a2a40);background:var(--card,#100f22);border-radius:12px;padding:14px 16px;margin-bottom:12px}
 .ahx-baris{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
 .ahx-judul{font-size:18px;font-weight:700}
@@ -76,6 +94,39 @@ export default {
                 h('div', { className: 'ahx-jalur' },
                     h('div', { className: 'ahx-isi', style: { width: `${lebar}%`, background: warna } })));
         });
+
+        function Discord() {
+            const url = tautanDiscord(config);
+
+            return url ? h('a', { className: 'ahx-menu', href: url, target: '_blank', rel: 'noopener noreferrer' }, '💬 Discord') : null;
+        }
+
+        // Bahasa selalu tepat di bawah Discord.
+        // Div luar: menu HP memaksa anak langsungnya jadi display:block.
+        const Menu = () => h('div', null, h('div', { className: 'ahx-bawah' }, h(Discord), h(PilihanBahasa)));
+
+        slots.register('server.navigation.after', Menu);
+        slots.register('account.navigation.after', Menu);
+        slots.register('dashboard.before', () => h('div', { className: 'ahx-bawah ahx-kanan' }, h(Discord), h(PilihanBahasa)));
+        slots.register('auth.login.after', () => h('div', { className: 'ahx-bawah ahx-tengah' }, h(PilihanBahasa)));
+
+        function Sftp({ data }) {
+            const user = useCurrentUser();
+            const url = alamatSftp(user?.username, data);
+
+            return url ? h(Can, { action: 'file.sftp' }, h('a', { className: 'ahx-sftp', href: url }, 'SFTP')) : null;
+        }
+
+        slots.register('server.console.power.after', Sftp);
+
+        // Alamat dari pengaturan; di panel Ahmad Hosting sendiri sudah ada di /phpmyadmin/.
+        const pma = /^https:\/\//i.test(config.phpmyadmin_url || '') ? config.phpmyadmin_url
+            : location.hostname === 'panel.ahmadhosting.my.id' ? '/phpmyadmin/' : '';
+        if (pma) {
+            slots.register('server.databases.before', () => h('div', { style: { textAlign: 'right', padding: '12px 16px 0' } },
+                h('a', { className: 'ahx-tombol', href: pma, target: '_blank', rel: 'noopener noreferrer' }, 'Buka phpMyAdmin')));
+        }
+        pasangBahasa();
 
         // Di dashboard cukup lencana: kartunya sendiri sudah berupa link ke server.
         slots.register('dashboard.serverRow.name.after', function LencanaMasaAktif({ data }) {
