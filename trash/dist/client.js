@@ -64,7 +64,7 @@ function HalamanTrash() {
             pesan && h('div', { key: 'pesan', className: 'aht-kartu', role: 'status' }, pesan),
             data.items.length === 0 && h('div', { key: 'kosong', className: 'aht-kartu' }, 'Trash kosong.'),
             ...data.items.map((it) => h('div', { key: it.name, className: 'aht-kartu' },
-                h('div', { className: 'aht-nama' }, `${it.folder ? '📁' : '📄'} ${it.original.split('/').pop()}`),
+                h('div', { className: 'aht-nama' }, h(IkonItem, { folder: it.folder }), it.original.split('/').pop()),
                 h('div', { className: 'aht-kecil' }, [`/${it.original}`, tanggal(it.deleted), !it.folder && ukuran(it.size)].filter(Boolean).join(' · ')),
                 h('div', { className: 'aht-aksi' },
                     h('button', { type: 'button', className: 'aht-tombol', disabled: sibuk, onClick: () => kirim('restore', { name: it.name }, `Dipulihkan: /${it.original}`) }, 'Pulihkan'),
@@ -74,6 +74,11 @@ function HalamanTrash() {
     }
 
     return h(ServerContentBlock, { title: 'Trash' }, isi);
+}
+
+function IkonItem({ folder }) {
+    return h('svg', { width: 16, height: 16, viewBox: '0 0 24 24', fill: 'none', stroke: 'currentColor', strokeWidth: 2, strokeLinejoin: 'round', 'aria-hidden': true, style: { display: 'inline', verticalAlign: '-2px', marginRight: 8 } },
+        h('path', { d: folder ? 'M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z' : 'M6 3h8l4 4v14H6ZM14 3v4h4' }));
 }
 
 export default {

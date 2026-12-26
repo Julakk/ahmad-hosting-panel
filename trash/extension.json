@@ -1,7 +1,7 @@
 {
     "id": "ahmad-trash",
     "name": "Ahmad Trash",
-    "version": "1.0.0",
+    "version": "1.1.0",
     "description": "File yang dihapus disimpan 7 hari dan bisa dipulihkan.",
     "author": "Ahmad Store",
     "icon": "trash-2",

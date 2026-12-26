@@ -1,12 +1,13 @@
 import { createElement as h } from 'react';
+import { Ikon } from './ikon.js';
 
 // Pilihan bahasa lewat Google Translate. Panel v2 hanya punya bahasa Inggris.
 const DAFTAR = [['en', 'English (asli)'], ['id', 'Indonesia'], ['ms', 'Melayu'], ['es', 'Español'], ['pt', 'Português'], ['ar', 'العربية'], ['hi', 'हिन्दी'], ['ru', 'Русский']];
 const KUNCI = 'ah-bahasa';
 
 const CSS = `
-.ahb-pilih{display:inline-flex;align-items:center;gap:6px;padding:4px 14px;font-size:14px;font-weight:600}
-.ahb-pilih select{background:var(--card,#100f22);color:inherit;border:1px solid var(--border,#2a2845);border-radius:8px;padding:6px 8px;font:inherit;cursor:pointer}
+.ahb-pilih{display:inline-flex;align-items:center;gap:8px;min-height:38px;padding:0 6px 0 12px;border:1px solid var(--border,#2a2845);border-radius:10px;background:var(--card,#100f22);font-size:14px;font-weight:600}
+.ahb-pilih select{background:transparent;color:inherit;border:0;padding:6px 2px;font:inherit;cursor:pointer;flex:1;min-width:0}
 .ahb-pilih option{background:#100f22;color:#e7e7f5}
 #ahb-google,.goog-te-banner-frame,body>.skiptranslate{display:none!important}
 body{top:0!important}
@@ -65,7 +66,7 @@ export function pasangBahasa() {
 }
 
 export function PilihanBahasa() {
-    return h('label', { className: 'ahb-pilih notranslate', translate: 'no' }, '🌐',
+    return h('label', { className: 'ahb-pilih notranslate', translate: 'no' }, h(Ikon, { nama: 'bola' }),
         h('select', { 'aria-label': 'Pilih bahasa', value: baca(), onChange: (e) => pilih(e.target.value) },
             DAFTAR.map(([kode, nama]) => h('option', { key: kode, value: kode }, nama))));
 }
