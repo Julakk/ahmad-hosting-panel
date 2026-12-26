@@ -4,6 +4,12 @@ A dark theme and a set of extensions for [Pterodactyl Panel](https://pterodactyl
 
 > The interface text added by these extensions is mostly in Indonesian.
 
+## Screenshots
+
+| Dashboard | Console | File manager |
+|:---:|:---:|:---:|
+| <img src="docs/screenshots/dashboard.jpg" alt="Server list with expiry and player count labels" width="260"> | <img src="docs/screenshots/console.jpg" alt="Console with expiry card, power buttons and charts" width="260"> | <img src="docs/screenshots/files.jpg" alt="File manager in the dark theme" width="260"> |
+
 ## Packages
 
 Ready-to-install files are in [`releases/`](releases/).
